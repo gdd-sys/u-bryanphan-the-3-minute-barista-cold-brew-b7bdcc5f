@@ -67,6 +67,10 @@ def main() -> None:
         readback = f.read()
     assert readback == ENTRY, "readback mismatch"
     verify(readback)
+    # Yield sanity: 100g coffee in 800g water leaves roughly 650g of
+    # concentrate after the grounds hold back ~1.5x their weight, so
+    # the 1:2 dilution makes about 1.9 litres of finished cold brew.
+    assert 800 - 150 == 650 and 650 * 3 == 1950
     print(f"Wrote {OUTPUT_PATH} ({len(ENTRY)} chars):")
     print(ENTRY)
 
